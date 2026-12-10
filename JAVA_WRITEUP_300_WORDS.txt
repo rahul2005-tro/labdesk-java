@@ -1,0 +1,13 @@
+LabDesk is a Java application for managing laboratory equipment, reservations, and maintenance tickets. It addresses a scheduling problem: two users requesting the same instrument during overlapping periods. The project also provides an ordered view of unresolved equipment faults.
+
+The implementation separates responsibilities into a domain service, a persistence component, and a console interface. Java records represent equipment, bookings, and tickets, while an enum defines maintenance priorities. Validation is performed in the service layer so booking rules do not depend on how information is entered.
+
+Several collection types support the application. LinkedHashMap stores records by identifier while keeping display order predictable. HashMap associates equipment with calendars. Each calendar uses TreeMap to maintain reservations chronologically. Before accepting a booking, the service examines neighboring intervals to detect conflicts. Reservations that meet exactly at an endpoint are allowed, while overlapping intervals are rejected.
+
+Maintenance tickets are arranged using PriorityQueue. Higher severity is handled first, followed by creation time and ticket number for ordering. Equipment with unresolved tickets cannot receive new reservations. Existing reservations remain available for review rather than being deleted automatically.
+
+File handling preserves records between sessions. A versioned snapshot stores identifiers, dates, status values, and encoded text. Saving uses a temporary file before replacing the existing snapshot. Loading validates references and rejects inconsistent records. A file lock prevents concurrent application sessions from overwriting the same data.
+
+Tests check booking boundaries, cancellation, maintenance restrictions, queue ordering, and persistence. The demonstration also shows an overlapping reservation being rejected and saved records being restored. These checks focus on behavior rather than merely exercising getters and setters.
+
+The project demonstrates object oriented design, Java collections, exception handling, date and time processing, file operations, and testing. It is intentionally a local console application. Authentication, distributed access, and an Angular or React interface remain outside its implemented scope.

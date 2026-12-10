@@ -1,0 +1,16 @@
+PASS equipment IDs normalized and duplicates rejected
+PASS invalid text and IDs rejected
+PASS unknown equipment rejected
+PASS overlap and containing intervals rejected
+PASS adjacent slots and independent equipment accepted
+PASS invalid intervals rejected
+PASS schedule stays chronological
+PASS cancellation frees a slot without reusing ID
+PASS maintenance blocks new reservations
+PASS all open tickets must be resolved
+PASS priority queue uses severity then stable ticket order
+PASS returned collections cannot mutate service
+PASS snapshot round trip preserves Unicode and active maintenance
+PASS malformed snapshot rejected without changing file
+PASS cancelled booking counters survive restart
+15 tests passed.

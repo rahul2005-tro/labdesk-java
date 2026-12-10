@@ -1,0 +1,8 @@
+Booked B1: BAL-1, 09:00 to 10:00
+Overlap rejected: Booking overlaps an existing reservation.
+Adjacent reservation accepted: B2
+Maintenance queue:
+T2 | CRITICAL | DAQ-1
+T1 | LOW | BAL-1
+DAQ-1 available after resolution: true
+Reloaded: 2 equipment, 2 bookings, 1 open ticket
